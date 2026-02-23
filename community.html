@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - Engineer's Goal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/community.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Header will be injected by component -->
+    <div id="header-container"></div>
+
+    <main class="community-container">
+        <div class="community-header">
+            <h1>Engineering <span class="gradient-text">Community</span></h1>
+            <p class="community-subtitle">Connect with fellow engineering students, share knowledge, and grow together</p>
+        </div>
+
+        <div class="community-content">
+            <!-- Community Sidebar -->
+            <div class="community-sidebar">
+                <!-- Online Users -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-users"></i> Online Now</h3>
+                    <div class="online-users" id="online-users">
+                        <!-- Online users will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Study Groups -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-user-friends"></i> Study Groups</h3>
+                    <div class="study-groups" id="study-groups">
+                        <!-- Study groups will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-chart-pie"></i> Community Stats</h3>
+                    <div class="time-stats">
+                        <div class="time-stat">
+                            <span class="stat-label">Total Members</span>
+                            <span class="stat-value">1,234</span>
+                        </div>
+                        <div class="time-stat">
+                            <span class="stat-label">Active Today</span>
+                            <span class="stat-value">156</span>
+                        </div>
+                        <div class="time-stat">
+                            <span class="stat-label">Study Groups</span>
+                            <span class="stat-value">24</span>
+                        </div>
+                        <div class="time-stat">
+                            <span class="stat-label">Posts Today</span>
+                            <span class="stat-value">42</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Main Content -->
+            <div class="community-main">
+                <!-- Post Form -->
+                <div class="post-form">
+                    <div class="form-header">
+                        <div class="form-avatar">Y</div>
+                        <div>
+                            <h4>Your Name</h4>
+                            <p>Your Goal</p>
+                        </div>
+                    </div>
+                    <textarea class="post-input" placeholder="Share your learning experience, ask a question, or start a discussion..."></textarea>
+                    <div class="form-actions">
+                        <div class="attachment-options">
+                            <button class="attachment-btn" data-type="image" title="Add Image">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <button class="attachment-btn" data-type="video" title="Add Video">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="attachment-btn" data-type="code" title="Add Code">
+                                <i class="fas fa-code"></i>
+                            </button>
+                            <button class="attachment-btn" data-type="link" title="Add Link">
+                                <i class="fas fa-link"></i>
+                            </button>
+                        </div>
+                        <button class="btn-post" disabled>
+                            <i class="fas fa-paper-plane"></i> Post
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Posts Feed -->
+                <div class="posts-feed" id="posts-feed">
+                    <!-- Posts will be populated by JavaScript -->
+                </div>
+
+                <!-- Load More Button -->
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn-secondary" id="load-more-posts">
+                        <i class="fas fa-sync-alt"></i> Load More Posts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Modal (Reused from Profile) -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="modal-form">
+                <!-- Content will be dynamically added here -->
+            </form>
+        </div>
+    </div>
+<!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Engineer's Goal</h3>
+                <p>Career guidance platform for engineering students</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="auth.html"><i class="fas fa-user-plus"></i> Get Started</a>
+                <a href="mailto:support@engineersgoal.com"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Engineer's Goal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+
+    <!-- JavaScript -->
+    <script src="js/components/header.js"></script>
+    <script src="js/community.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Engineer's Goal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="assets/images/favicon.ico">
+</head>
+<body>
+    <!-- Header will be injected by component -->
+    <div id="header-container"></div>
+
+    <main class="profile-container">
+        <div class="profile-header">
+            <h1>My <span class="gradient-text">Profile</span></h1>
+            <p class="profile-subtitle">Manage your account, track your progress, and showcase your achievements</p>
+        </div>
+
+        <div class="profile-content">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-image" id="avatar-initials">EG</div>
+                    <div class="avatar-upload">
+                        <div class="upload-btn" title="Change Avatar">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-name">
+                    <h2 id="profile-name">Loading...</h2>
+                    <p id="profile-email">student@college.edu</p>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="profile-progress">0%</div>
+                        <div class="stat-label">Progress</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="profile-streak">0</div>
+                        <div class="stat-label">Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="profile-achievements">0</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <a href="dashboard.html" class="profile-action-btn">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="#" class="profile-action-btn" data-action="download-certificate">
+                        <i class="fas fa-certificate"></i> Download Certificate
+                    </a>
+                    <a href="#" class="profile-action-btn" data-action="export-data">
+                        <i class="fas fa-download"></i> Export Data
+                    </a>
+                    <a href="#" class="profile-action-btn" data-action="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#" class="profile-action-btn logout" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Main Content -->
+            <div class="profile-main">
+                <!-- Personal Information -->
+                <div class="profile-section" id="personal-info">
+                    <div class="section-header">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <button class="edit-btn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Full Name</span>
+                            <div class="info-value" id="full-name">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email</span>
+                            <div class="info-value" id="email">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">College/University</span>
+                            <div class="info-value" id="college">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Year of Study</span>
+                            <div class="info-value" id="year">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Engineering Branch</span>
+                            <div class="info-value" id="branch">Loading...</div>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Member Since</span>
+                            <div class="info-value" id="joined-date">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Goal -->
+                <div class="profile-section" id="current-goal">
+                    <div class="section-header">
+                        <h3><i class="fas fa-bullseye"></i> Current Career Goal</h3>
+                        <button class="edit-btn">
+                            <i class="fas fa-edit"></i> Change Goal
+                        </button>
+                    </div>
+                    <div class="goal-display">
+                        <div class="goal-icon">
+                            <i class="fas fa-chart-line" id="goal-icon"></i>
+                        </div>
+                        <div class="goal-details">
+                            <h4 id="goal-title">Data Scientist</h4>
+                            <p id="goal-description">Master data analysis, machine learning, and statistical modeling</p>
+                            <div class="goal-progress">
+                                <span class="progress-text" id="goal-progress-text">0%</span>
+                                <div class="progress-bar-small">
+                                    <div class="progress-fill-small"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Projects -->
+                <div class="profile-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-briefcase"></i> Portfolio Projects</h3>
+                        <button class="edit-btn" onclick="ProfileManager.showAddProjectModal()">
+                            <i class="fas fa-plus"></i> Add Project
+                        </button>
+                    </div>
+                    <div class="projects-grid" id="projects-container">
+                        <!-- Projects will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form class="modal-form" id="modal-form">
+                <!-- Content will be dynamically added here -->
+            </form>
+        </div>
+    </div>
+<!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Engineer's Goal</h3>
+                <p>Career guidance platform for engineering students</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="auth.html"><i class="fas fa-user-plus"></i> Get Started</a>
+                <a href="mailto:support@engineersgoal.com"><i class="fas fa-envelope"></i> Contact Us</a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Engineer's Goal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+    <!-- JavaScript -->
+    <script src="js/components/header.js"></script>
+    <script src="data/roadmap-data.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
